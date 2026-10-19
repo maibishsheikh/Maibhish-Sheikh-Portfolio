@@ -36,7 +36,7 @@
   transition: font-variation-settings 0.28s ease, color 0.28s ease;
 }
 .hero-role { font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 500; line-height: 1.4; max-width: 34ch; animation: fadeUp 0.8s 0.5s both; }
-.hero-role strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.18em; letter-spacing: -0.02em; color: var(--amber); }
+.hero-role strong { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.18em; letter-spacing: -0.02em; color: var(--accent); }
 .hero-lede { margin-top: 1rem; max-width: 54ch; color: var(--muted); animation: fadeUp 0.8s 0.62s both; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.8rem; animation: fadeUp 0.8s 0.74s both; }
 .hero-social { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.8rem; animation: fadeUp 0.8s 0.86s both; }
@@ -44,7 +44,7 @@
   display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid var(--line-strong); transition: border-color 0.2s, background 0.2s, transform 0.2s;
 }
-.hero-social a:hover { border-color: var(--amber); background: var(--chip); transform: translateY(-2px); }
+.hero-social a:hover { border-color: var(--accent); background: var(--chip); transform: translateY(-2px); }
 .hero-social .loc { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); font-size: 0.92rem; margin-left: 0.4rem; }
 
 /* Cockpit card */
@@ -55,8 +55,8 @@
 }
 .dots { display: inline-flex; gap: 5px; }
 .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line-strong); }
-.dots i:nth-child(1) { background: var(--coral); }
-.dots i:nth-child(2) { background: var(--amber); }
+.dots i:nth-child(1) { background: var(--rose); }
+.dots i:nth-child(2) { background: var(--warm); }
 .dots i:nth-child(3) { background: var(--teal); }
 .cockpit-live { margin-left: auto; display: inline-flex; align-items: center; gap: 0.45rem; color: var(--teal); }
 .cockpit-body { display: grid; grid-template-columns: 138px minmax(0, 1fr); gap: 1.1rem; padding: 1.1rem; align-items: center; }

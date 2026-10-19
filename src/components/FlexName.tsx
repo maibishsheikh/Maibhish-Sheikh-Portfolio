@@ -25,7 +25,7 @@ export function FlexName({ lines }: { lines: string[] }) {
         if (k > 0.001) any = true;
         const f = k * k * (3 - 2 * k);
         l.style.fontVariationSettings = `'wght' ${Math.round(640 - 380 * f)}, 'wdth' ${Math.round(100 - 22 * f)}`;
-        l.style.color = f > 0.35 ? 'var(--amber)' : '';
+        l.style.color = f > 0.35 ? 'var(--accent)' : '';
       }
       idle = !any;
     };

@@ -56,15 +56,15 @@ export function TakeoffPlane() {
     <svg ref={svgRef} className="takeoff" aria-hidden="true">
       <defs>
         <linearGradient id="trail-g" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="var(--coral)" stopOpacity="0" />
-          <stop offset="0.5" stopColor="var(--amber)" stopOpacity="0.9" />
-          <stop offset="1" stopColor="var(--blue)" stopOpacity="0.9" />
+          <stop offset="0" stopColor="var(--accent-2)" stopOpacity="0" />
+          <stop offset="0.5" stopColor="var(--accent-2)" stopOpacity="0.9" />
+          <stop offset="1" stopColor="var(--accent)" stopOpacity="0.95" />
         </linearGradient>
       </defs>
       <path ref={pathRef} fill="none" stroke="none" />
       <path ref={trailRef} fill="none" stroke="url(#trail-g)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="4 8" />
       <g ref={planeRef} style={{ opacity: 0 }}>
-        <g fill="var(--text)" style={{ filter: 'drop-shadow(0 0 10px var(--amber))' }}><PlaneShape /></g>
+        <g fill="var(--text)" style={{ filter: 'drop-shadow(0 3px 8px color-mix(in srgb, var(--accent) 50%, transparent))' }}><PlaneShape /></g>
       </g>
     </svg>
   );

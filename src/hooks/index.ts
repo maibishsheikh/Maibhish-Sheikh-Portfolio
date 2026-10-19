@@ -31,13 +31,13 @@ export type Theme = 'night' | 'day';
 
 export function useTheme(): [Theme, () => void] {
   const [theme, setTheme] = useState<Theme>(() => {
-    const saved = safeStorage.get('ms-theme');
-    return saved === 'day' || saved === 'night' ? saved : 'night';
+    const saved = safeStorage.get('ms-theme-v2');
+    return saved === 'day' || saved === 'night' ? saved : 'day';
   });
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#0b1129' : '#f2f5ff');
-    safeStorage.set('ms-theme', theme);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'night' ? '#0f172a' : '#f8fafc');
+    safeStorage.set('ms-theme-v2', theme);
   }, [theme]);
   const toggle = useCallback(() => setTheme((t) => (t === 'night' ? 'day' : 'night')), []);
   return [theme, toggle];

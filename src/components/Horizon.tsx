@@ -42,7 +42,7 @@ export function Horizon() {
         <g ref={gRef}>
           <rect x="-100" y="-100" width="400" height="200" fill="url(#hz-sky)" />
           <rect x="-100" y="100" width="400" height="200" fill="url(#hz-ground)" />
-          <line x1="-100" y1="100" x2="300" y2="100" stroke="var(--amber)" strokeWidth="1.5" />
+          <line x1="-100" y1="100" x2="300" y2="100" stroke="var(--warm)" strokeWidth="1.5" />
           {ticks.map((t) => (
             <g key={t} stroke="rgba(255,255,255,.7)" strokeWidth="1">
               <line x1={100 - (Math.abs(t) === 20 ? 20 : 11)} x2={100 + (Math.abs(t) === 20 ? 20 : 11)} y1={100 + t * 1.3} y2={100 + t * 1.3} />
@@ -52,9 +52,9 @@ export function Horizon() {
       </g>
       <circle cx="100" cy="100" r="86" fill="none" stroke="var(--line-strong)" strokeWidth="2" />
       <circle cx="100" cy="100" r="94" fill="none" stroke="var(--line)" strokeWidth="1" strokeDasharray="2 5" />
-      <path d="M62 104 H88 L100 112 L112 104 H138" fill="none" stroke="var(--amber)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="100" cy="100" r="3" fill="var(--amber)" />
-      <path d="M100 8 L95 18 H105 Z" fill="var(--amber)" />
+      <path d="M62 104 H88 L100 112 L112 104 H138" fill="none" stroke="var(--warm)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="100" cy="100" r="3" fill="var(--warm)" />
+      <path d="M100 8 L95 18 H105 Z" fill="var(--warm)" />
     </svg>
   );
 }

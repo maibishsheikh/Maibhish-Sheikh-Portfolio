@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Check, Copy, Download, MessageCircle, Send } from 'lucide-react';
+import { Check, Copy, Download, Mail, MessageCircle, Send } from 'lucide-react';
 import { Github, Linkedin } from '../components/BrandIcons';
 import { profile } from '../data/profile';
 import { SectionHead } from '../components/SectionHead';
 import { useLocalTime } from '../hooks';
+import { gmailUrl, mailtoUrl, openGmail } from '../lib/mail';
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -16,21 +17,35 @@ export function Contact() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      openGmail();
     }
+  };
+
+  /** Reads and validates the form. Returns null (and sets an error) when something is missing. */
+  const readDraft = (form: HTMLFormElement) => {
+    const f = new FormData(form);
+    const name = String(f.get('name') ?? '').trim();
+    const email = String(f.get('email') ?? '').trim();
+    const msg = String(f.get('message') ?? '').trim();
+    if (!name || !email || !msg) { setError('Fill in your name, email and a short message.'); return null; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setError('That email address does not look right.'); return null; }
+    setError('');
+    return {
+      subject: `Portfolio enquiry from ${name}`,
+      body: `Hi ${profile.firstName},\n\n${msg}\n\nRegards,\n${name}\n${email}`,
+    };
   };
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const name = String(f.get('name') ?? '').trim();
-    const email = String(f.get('email') ?? '').trim();
-    const msg = String(f.get('message') ?? '').trim();
-    if (!name || !email || !msg) { setError('Fill in your name, email and a short message.'); return; }
-    setError('');
-    const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-    const body = encodeURIComponent(`Hi ${profile.firstName},\n\n${msg}\n\nReply to: ${email}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    const draft = readDraft(e.currentTarget);
+    if (draft) openGmail(draft);
+  };
+
+  const onOtherApp = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const form = e.currentTarget.form;
+    const draft = form ? readDraft(form) : null;
+    if (draft) window.location.href = mailtoUrl(draft);
   };
 
   return (
@@ -43,7 +58,7 @@ export function Contact() {
               <p className="mail-label">Email</p>
               <p className="mail-addr">{profile.email}</p>
               <div className="mail-actions">
-                <a className="btn btn-primary" href={`mailto:${profile.email}`}><Send size={16} /> Write an email</a>
+                <a className="btn btn-primary" href={gmailUrl()} target="_blank" rel="noopener noreferrer"><Send size={16} /> Write an email</a>
                 <button className="btn btn-ghost" onClick={copy} aria-live="polite">
                   {copied ? <><Check size={16} /> Copied</> : <><Copy size={16} /> Copy address</>}
                 </button>
@@ -77,8 +92,11 @@ export function Contact() {
                 <textarea name="message" rows={5} placeholder="Tell me about the role or project." required />
               </label>
               {error && <p className="form-error" role="alert">{error}</p>}
-              <button className="btn btn-primary" type="submit"><Send size={16} /> Open in my email app</button>
-              <p className="form-note">This opens your email app with the message filled in. Nothing is sent from this page.</p>
+              <div className="form-actions">
+                <button className="btn btn-primary" type="submit"><Send size={16} /> Open in Gmail</button>
+                <button className="btn btn-ghost" type="button" onClick={onOtherApp}><Mail size={16} /> Use another mail app</button>
+              </div>
+              <p className="form-note">Gmail opens with your message already written and addressed to me. Review it and press Send there. Nothing is sent from this page.</p>
             </div>
           </form>
         </div>

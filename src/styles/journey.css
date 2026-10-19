@@ -10,15 +10,15 @@
 .flight-legend { display: flex; gap: 1.4rem; align-items: center; font-size: 0.84rem; color: var(--muted); margin-bottom: 0.2rem; }
 .lg { display: inline-flex; align-items: center; gap: 0.45rem; }
 .lg i { width: 10px; height: 10px; border-radius: 50%; }
-.lg.learn i { background: var(--amber); }
-.lg.build i { background: var(--blue); }
+.lg.learn i { background: var(--accent-2); }
+.lg.build i { background: var(--teal); }
 .lg.count { margin-left: auto; font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text); }
 
 .flight-map { position: relative; width: min(100%, 140vh); margin: 0.3rem auto 2rem; }
 .flight-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .route-base { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 2 9; stroke-linecap: round; }
-.route-trail { fill: none; stroke: url(#trail-flight); stroke-width: 3.6; stroke-linecap: round; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--amber) 70%, transparent)); }
-.route-plane g { fill: var(--text); filter: drop-shadow(0 0 7px var(--amber)); }
+.route-trail { fill: none; stroke: url(#trail-flight); stroke-width: 3.6; stroke-linecap: round; filter: drop-shadow(0 2px 5px color-mix(in srgb, var(--accent) 45%, transparent)); }
+.route-plane g { fill: var(--text); filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--accent) 45%, transparent)); }
 
 .flight-nodes { position: absolute; inset: 0; }
 .flight-nodes li { position: absolute; transform: translate(-50%, -50%); }
@@ -28,11 +28,11 @@
   border: 2px solid var(--line-strong); font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600; color: var(--muted);
   transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.3s, box-shadow 0.3s;
 }
-.node.leg-learn.is-passed .node-dot { border-color: var(--amber); color: var(--amber); }
-.node.leg-build.is-passed .node-dot { border-color: var(--blue); color: var(--blue); }
+.node.leg-learn.is-passed .node-dot { border-color: var(--accent-2); color: var(--accent-2); }
+.node.leg-build.is-passed .node-dot { border-color: var(--teal); color: var(--teal); }
 .node.is-current .node-dot { transform: scale(1.28); color: var(--on-fill); }
-.node.leg-learn.is-current .node-dot { background: var(--amber); box-shadow: 0 0 0 6px color-mix(in srgb, var(--amber) 25%, transparent); }
-.node.leg-build.is-current .node-dot { background: var(--blue); box-shadow: 0 0 0 6px color-mix(in srgb, var(--blue) 25%, transparent); }
+.node.leg-learn.is-current .node-dot { background: var(--accent-2); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent-2) 25%, transparent); }
+.node.leg-build.is-current .node-dot { background: var(--teal); box-shadow: 0 0 0 6px color-mix(in srgb, var(--teal) 25%, transparent); }
 .node.leg-learn.is-current .node-dot, .node.leg-build.is-current .node-dot { color: var(--on-fill); }
 .node:hover .node-dot { transform: scale(1.18); }
 .node-label {
@@ -45,7 +45,7 @@
 
 .fly-hint {
   position: absolute; left: 0; bottom: -1.9rem; display: inline-flex; align-items: center; gap: 0.45rem;
-  font-size: 0.82rem; color: var(--amber); font-weight: 600; transition: opacity 0.4s;
+  font-size: 0.82rem; color: var(--accent); font-weight: 600; transition: opacity 0.4s;
 }
 .fly-hint.is-gone { opacity: 0; }
 
@@ -54,8 +54,8 @@
 .stop-meta { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.8rem; font-weight: 600; margin-bottom: 0.4rem; }
 .stop-num { font-family: var(--font-mono); color: var(--muted); font-weight: 500; white-space: nowrap; }
 .m-stop .stop-leg { display: none; }
-.stop-card.leg-learn .stop-leg { color: var(--amber); }
-.stop-card.leg-build .stop-leg { color: var(--blue); }
+.stop-card.leg-learn .stop-leg { color: var(--accent-2); }
+.stop-card.leg-build .stop-leg { color: var(--teal); }
 .stop-card h3 { font-family: var(--font-display); font-size: clamp(1.35rem, 2.4vw, 1.85rem); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
 .stop-where { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; color: var(--muted); font-size: 0.92rem; }
 .stop-where span:first-child { color: var(--text); font-weight: 600; }
@@ -77,22 +77,22 @@
 /* Mobile and tablet: vertical flight */
 .flight-m { position: relative; padding-left: 3.1rem; display: grid; gap: 1.5rem; padding-top: 0.4rem; }
 .m-line { position: absolute; left: 15px; top: 0; bottom: 0; width: 2px; background: repeating-linear-gradient(var(--line-strong) 0 5px, transparent 5px 11px); }
-.m-fill { position: absolute; left: 15px; top: 0; width: 2px; height: 0; background: linear-gradient(var(--amber), var(--coral), var(--blue)); box-shadow: 0 0 10px var(--amber); border-radius: 2px; }
-.m-plane { position: absolute; left: 16px; top: -13px; z-index: 3; color: var(--text); filter: drop-shadow(0 0 8px var(--amber)); transform: translate(-50%, 0) rotate(90deg); will-change: transform; }
+.m-fill { position: absolute; left: 15px; top: 0; width: 2px; height: 0; background: linear-gradient(var(--accent-2), var(--accent), var(--teal)); box-shadow: 0 0 10px var(--accent); border-radius: 2px; }
+.m-plane { position: absolute; left: 16px; top: -13px; z-index: 3; color: var(--text); filter: drop-shadow(0 0 8px var(--accent)); transform: translate(-50%, 0) rotate(90deg); will-change: transform; }
 .m-stop { position: relative; }
 .m-leg { font-size: 0.95rem; font-weight: 700; margin: 0.4rem 0 0.9rem; }
-.m-leg.leg-learn { color: var(--amber); }
-.m-leg.leg-build { color: var(--blue); }
+.m-leg.leg-learn { color: var(--accent-2); }
+.m-leg.leg-build { color: var(--teal); }
 .m-dot {
   position: absolute; left: calc(-3.1rem + 3px); top: 1.15rem; z-index: 2; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
   background: var(--node-bg); border: 2px solid var(--line-strong); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600; color: var(--muted);
   transition: all 0.35s;
 }
 .m-leg + .m-dot { top: 3.4rem; }
-.m-stop.is-passed .m-dot.leg-learn { border-color: var(--amber); color: var(--amber); }
-.m-stop.is-passed .m-dot.leg-build { border-color: var(--blue); color: var(--blue); }
-.m-stop.is-current .m-dot.leg-learn { background: var(--amber); color: var(--on-fill); }
-.m-stop.is-current .m-dot.leg-build { background: var(--blue); color: var(--on-fill); }
+.m-stop.is-passed .m-dot.leg-learn { border-color: var(--accent-2); color: var(--accent-2); }
+.m-stop.is-passed .m-dot.leg-build { border-color: var(--teal); color: var(--teal); }
+.m-stop.is-current .m-dot.leg-learn { background: var(--accent-2); color: var(--on-fill); }
+.m-stop.is-current .m-dot.leg-build { background: var(--teal); color: var(--on-fill); }
 .m-stop.is-passed.is-current .m-dot { color: var(--on-fill); }
 .m-stop .stop-card { animation: none; transition: opacity 0.45s, transform 0.45s; opacity: 0.5; transform: translateX(8px); }
 .m-stop.is-passed .stop-card { opacity: 1; transform: none; }

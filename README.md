@@ -18,7 +18,7 @@ npm run build      # outputs to dist/
 
 | File | What it controls |
 | --- | --- |
-| `profile.ts` | Name, email, links, availability text, about copy, résumé file name |
+| `profile.ts` | Name, email (also the Gmail compose recipient), links, availability text, about copy, résumé file name |
 | `projects.ts` | The five projects, their architecture diagrams, **live links** and repo links |
 | `journey.ts` | The flight-path stops (education, certificates, build log) |
 | `credentials.ts` | Certificate cards (images are in `public/certs/`) |
@@ -50,5 +50,9 @@ The build uses relative asset paths (`base: './'`), so it also works on a custom
 - Section navigation: pill nav with sliding indicator, phone dock, full-screen menu, side waypoint rail, scroll progress bar
 - `Ctrl/Cmd + K` command palette to jump to any section or project, or copy the email
 - Project explorer with animated architecture diagrams and a stack map linked back to projects
-- Night and day themes, remembered between visits
+- Light SaaS palette by default (#F8FAFC background, white cards, #0F172A text, #475569 secondary, #2563EB / #6366F1 accents) with an optional slate night theme; the choice is remembered
+- Contact form opens a Gmail compose window addressed to you with the visitor's name, email and message filled in (plus a fallback button for other mail apps). Nothing is sent from the page, so no backend is needed
 - Respects `prefers-reduced-motion`, keyboard accessible, no horizontal overflow from 360px up
+
+## Changing colors
+All colors are tokens at the top of `src/styles/tokens.css` (`:root` is the light theme, `[data-theme='night']` the dark one). Change `--accent` and `--accent-2` to restyle the whole site.

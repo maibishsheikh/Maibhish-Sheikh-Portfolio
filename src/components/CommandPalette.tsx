@@ -5,6 +5,7 @@ import { NAV } from '../nav';
 import { projects } from '../data/projects';
 import { profile } from '../data/profile';
 import { scrollToId, type Theme } from '../hooks';
+import { openGmail } from '../lib/mail';
 
 interface Props {
   open: boolean;
@@ -43,7 +44,7 @@ export function CommandPalette({ open, onClose, theme, onToggleTheme, onOpenProj
         id: 'mail', label: 'Copy email address', hint: profile.email, group: 'Contact',
         icon: <Copy size={16} />, run: () => { navigator.clipboard?.writeText(profile.email).catch(() => undefined); },
       },
-      { id: 'mailto', label: 'Write an email', hint: 'Opens your mail app', group: 'Contact', icon: <Mail size={16} />, run: () => { window.location.href = `mailto:${profile.email}`; } },
+      { id: 'mailto', label: 'Write an email', hint: 'Opens Gmail', group: 'Contact', icon: <Mail size={16} />, run: () => openGmail() },
       { id: 'gh', label: 'Open GitHub', hint: 'github.com/maibishsheikh', group: 'Contact', icon: <Github size={16} />, run: () => window.open(profile.github, '_blank', 'noopener') },
       { id: 'li', label: 'Open LinkedIn', hint: 'Profile', group: 'Contact', icon: <Linkedin size={16} />, run: () => window.open(profile.linkedin, '_blank', 'noopener') },
       {

@@ -130,9 +130,9 @@ function FlightDesktop({ onOpenProject }: Props) {
             <svg viewBox={`0 0 ${W} ${H}`} className="flight-svg" aria-hidden="true">
               <defs>
                 <linearGradient id="trail-flight" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" stopColor="var(--amber)" />
-                  <stop offset="0.45" stopColor="var(--coral)" />
-                  <stop offset="1" stopColor="var(--blue)" />
+                  <stop offset="0" stopColor="var(--accent-2)" />
+                  <stop offset="0.5" stopColor="var(--accent)" />
+                  <stop offset="1" stopColor="var(--teal)" />
                 </linearGradient>
               </defs>
               <path ref={pathRef} d={D} className="route-base" />

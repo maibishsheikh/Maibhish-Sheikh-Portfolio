@@ -3,6 +3,7 @@ import { Command, Menu, Moon, Sun, X } from 'lucide-react';
 import { NAV } from '../nav';
 import { scrollToId, type Theme } from '../hooks';
 import { profile } from '../data/profile';
+import { gmailUrl } from '../lib/mail';
 
 interface Props {
   active: string;
@@ -108,7 +109,7 @@ export function Header({ active, theme, onToggleTheme, onOpenPalette }: Props) {
             </li>
           ))}
         </ul>
-        <a className="btn btn-primary sheet-cta" tabIndex={open ? 0 : -1} href={`mailto:${profile.email}`}>Email {profile.firstName}</a>
+        <a className="btn btn-primary sheet-cta" tabIndex={open ? 0 : -1} href={gmailUrl()} target="_blank" rel="noopener noreferrer">Email {profile.firstName} on Gmail</a>
       </div>
     </>
   );

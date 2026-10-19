@@ -26,16 +26,16 @@ h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
-::selection { background: var(--amber); color: #1a1020; }
+::selection { background: var(--accent); color: var(--on-accent); }
 
-:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 .wrap { width: min(1180px, 100% - 2 * var(--gutter)); margin-inline: auto; }
 .muted { color: var(--muted); }
 
 .skip-link {
   position: fixed; left: 1rem; top: -4rem; z-index: 500;
-  background: var(--amber); color: #1a1020; padding: 0.6rem 1rem; border-radius: 10px; font-weight: 600;
+  background: var(--accent); color: var(--on-accent); padding: 0.6rem 1rem; border-radius: 10px; font-weight: 600;
   transition: top 0.2s;
 }
 .skip-link:focus { top: 1rem; }
@@ -59,7 +59,7 @@ a { color: inherit; }
 .btn-primary { background: var(--btn-bg); color: var(--btn-fg); box-shadow: 0 10px 30px -12px var(--btn-bg); }
 .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 34px -10px var(--btn-bg); }
 .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--text); }
-.btn-ghost:hover { border-color: var(--amber); background: var(--chip); transform: translateY(-2px); }
+.btn-ghost:hover { border-color: var(--accent); background: var(--chip); transform: translateY(-2px); }
 .btn-sm { padding: 0.5rem 0.9rem; font-size: 0.88rem; border-radius: 10px; }
 .btn-disabled { border: 1px dashed var(--line-strong); color: var(--muted); cursor: not-allowed; }
 
@@ -67,7 +67,7 @@ a { color: inherit; }
   display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
   background: transparent; border: 1px solid var(--line-strong); transition: background 0.2s, border-color 0.2s, transform 0.2s;
 }
-.icon-btn:hover { background: var(--chip); border-color: var(--amber); }
+.icon-btn:hover { background: var(--chip); border-color: var(--accent); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .chips li {
@@ -80,7 +80,7 @@ a { color: inherit; }
   display: inline-flex; align-items: center; gap: 0.35rem; margin: 0.9rem 1.2rem 0 0; padding: 0;
   background: none; border: 0; border-bottom: 1px solid currentColor; color: var(--blue); font-weight: 600; font-size: 0.95rem;
 }
-.link-btn:hover { color: var(--amber); }
+.link-btn:hover { color: var(--accent); }
 
 /* Section scaffolding */
 .section { padding-block: clamp(4.5rem, 9vw, 8rem); position: relative; }
