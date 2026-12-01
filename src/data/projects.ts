@@ -102,7 +102,7 @@ export const projects: Project[] = [
         { from: 'a', to: 'ai', label: '/optimize' },
       ],
     },
-    links: { live: '', repo: 'https://github.com/maibishsheikh/WareFlow-AI' },
+    links: { live: 'https://wareflow-ai.onrender.com/', repo: 'https://github.com/maibishsheikh/WareFlow-AI' },
   },
   {
     id: 'continuumcare',
