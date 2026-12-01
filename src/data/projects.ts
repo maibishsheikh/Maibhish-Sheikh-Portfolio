@@ -70,7 +70,7 @@ export const projects: Project[] = [
         { from: 'q', to: 'cl' },
       ],
     },
-    links: { live: '', repo: 'https://github.com/maibishsheikh/apriora' },
+    links: { live: 'https://apriora-client.onrender.com/', repo: 'https://github.com/maibishsheikh/apriora' },
   },
   {
     id: 'wareflow',
